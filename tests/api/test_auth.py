@@ -22,11 +22,11 @@ def test_login_missing_password():
     data = response.json()
     assert response.status_code == 400
     assert "error" in data
-
+    
 def test_login_invalid_password():
     payload = {"email": "eve.holt@reqres.in", "password": "wrongpassword"}
     response = requests.post(f"{BASE_URL}/login", json=payload, headers=HEADERS)
-    assert response.status_code in [200, 400]
+    assert response.status_code in [200, 400]  # reqres.in accepts any password
 
 def test_login_returns_token_format():
     payload = {"email": "eve.holt@reqres.in", "password": "cityslicka"}
